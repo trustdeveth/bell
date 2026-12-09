@@ -1,0 +1,9 @@
+.sp { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 32px 20px; text-align: center; color: #fff; font-family: var(--f-sans), system-ui, sans-serif;
+  background: radial-gradient(120% 90% at 70% 0%, #1d5fb8 0%, #0d3a82 38%, #04163c 75%, #020b1e 100%); }
+.sp-k { margin: 14px 0 0; font-family: var(--f-mono), monospace; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #9fc4f2; }
+.sp h1 { margin: 0; font-family: var(--f-serif), sans-serif; font-weight: 800; letter-spacing: -.03em; font-size: clamp(34px, 6vw, 64px); line-height: 1; }
+.sp-s { margin: 4px 0 0; max-width: 460px; color: #cfe0f7; font-size: 17px; line-height: 1.5; }
+.sp-a { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+.sp-btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; font: 600 15px var(--f-sans), sans-serif; text-decoration: none; cursor: pointer; }
+.sp-btn.is-p { background: #fff; color: #0b1f3d; border-color: #fff; }
+.sp-btn:hover { border-color: #fff; }

@@ -1,0 +1,67 @@
+/* BELL palette for the app and the docs: the landing's mist page #f5f8fc, ink #0b1f3d and blue scale #104a9c → #4288d6.
+   Inter Tight titles (--serif), Onest UI, Red Hat Mono numbers. Night = the landing footer's deep navy.
+   This file holds tokens and the soft sky band only; components are styled in kit.css (shared) and app.css (app). */
+
+/* ================= tokens ================= */
+:root,
+html[data-sky="day"] {
+  --sun: #0b1f3d; --sun-2: #163a6e; --sun-ink: #ffffff;
+  --accent: #1257b5; --accent-2: #2f6fc4; --accent-soft: rgba(47, 111, 196, 0.1);
+  --serif: var(--f-serif), "Inter Tight", system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --radius: 12px; --radius-sm: 8px;
+  --bg: #f5f8fc; --bg-2: #ffffff; --bg-3: #eaf0f8;
+  --panel: rgba(255, 255, 255, 0.9); --panel-solid: #ffffff;
+  --line: rgba(11, 31, 61, 0.08); --line-2: rgba(11, 31, 61, 0.14);
+  --text: #0b1f3d; --text-2: #2a3d5c; --muted: #55667f;
+  --card: #ffffff; --card-2: #f8fafd; --card-line: rgba(11, 31, 61, 0.08);
+  --card-shadow: 0 1px 2px rgba(8, 38, 90, 0.04), 0 8px 24px -18px rgba(8, 38, 90, 0.22);
+  --shadow: var(--card-shadow);
+  --hover: rgba(47, 111, 196, 0.05); --chip: #eef3fa;
+  --seg-on: #ffffff; --seg-shadow: 0 1px 2px rgba(8, 38, 90, 0.12), 0 0 0 1px rgba(11, 31, 61, 0.05);
+  --sun-text: #1257b5; --up: #177a55; --down: #bf3a30; --up-text: #177a55; --down-text: #bf3a30; --open: #177a55;
+  --glow: rgba(66, 136, 214, 0.18); --glow-2: rgba(174, 210, 245, 0.2);
+  --btn-shadow: 0 10px 24px -14px rgba(8, 38, 90, 0.6);
+  --rule: rgba(11, 31, 61, 0.12);
+  --sky-top: linear-gradient(180deg, #d3e4f7 0%, #e6eff9 40%, rgba(245, 248, 252, 0) 100%);
+  --cloud-op: 0.35;
+  --tb-sun: #cfe0f5; --tb-night: #e3eaf3;
+}
+html[data-sky="night"] {
+  --sun: #f4f9ff; --sun-2: #ffffff; --sun-ink: #0b1f3d;
+  --accent: #8dbaf0; --accent-2: #aed2f5; --accent-soft: rgba(141, 186, 240, 0.12);
+  --bg: #041230; --bg-2: #061a44; --bg-3: #0a2556;
+  --panel: rgba(8, 32, 80, 0.75); --panel-solid: #072050;
+  --line: rgba(174, 210, 245, 0.1); --line-2: rgba(174, 210, 245, 0.18);
+  --text: #f1f6fd; --text-2: #c9d9f0; --muted: #8da3c4;
+  --card: #071d4a; --card-2: #06183e; --card-line: rgba(174, 210, 245, 0.11);
+  --card-shadow: none;
+  --shadow: var(--card-shadow);
+  --hover: rgba(174, 210, 245, 0.05); --chip: #0a2556;
+  --seg-on: #12357a; --seg-shadow: 0 0 0 1px rgba(174, 210, 245, 0.14);
+  --sun-text: #8dbaf0; --up: #5fcf9c; --down: #f08a80; --up-text: #8fdcb5; --down-text: #f4aaa2; --open: #5fcf9c;
+  --glow: rgba(66, 136, 214, 0.22); --glow-2: rgba(66, 136, 214, 0.1);
+  --btn-shadow: none;
+  --rule: rgba(174, 210, 245, 0.16);
+  --sky-top: linear-gradient(180deg, #020b1e 0%, #04205a 40%, rgba(4, 18, 48, 0) 100%);
+  --cloud-op: 0.1;
+  --tb-sun: #1c4a8f; --tb-night: #0a2556;
+}
+::selection { background: #2f6fc4; color: #fff; }
+
+/* sky band + cloud fog behind the top of every app and docs page */
+.as.ax, .dd { position: relative; isolation: isolate; background: var(--bg); }
+.as.ax::before, .dd::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 380px; z-index: -1; pointer-events: none;
+  background: var(--sky-top);
+}
+.as.ax::after, .dd::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 380px; z-index: -1; pointer-events: none;
+  background: url(/textures/bell-clouds.webp) 0 0 / 40rem 40rem repeat; opacity: var(--cloud-op);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+  animation: sk-drift 240s linear infinite;
+}
+@keyframes sk-drift { to { background-position: 40rem 0; } }
+@media (prefers-reduced-motion: reduce) { .as.ax::after, .dd::after { animation: none; } }
+

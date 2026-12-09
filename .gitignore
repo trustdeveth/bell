@@ -1,0 +1,60 @@
+# ---------- secrets: never commit ----------
+.env
+.env.*
+!.env.example
+web/.env*
+!web/.env.example
+*.key
+*.pem
+*.pass
+*.keystore
+keystore/
+secrets/
+*-secrets/
+# forge writes "sensitive values" here on broadcast
+contracts/cache/
+
+# ---------- dependencies ----------
+node_modules/
+contracts/lib/
+
+# ---------- web build output ----------
+web/.next/
+web/.next-*/
+web/out/
+web/.cache/
+web/.vercel/
+web/next-env.d.ts
+*.tsbuildinfo
+web/data/*
+!web/data/.gitkeep
+
+# ---------- contracts build output ----------
+contracts/out/
+contracts/broadcast/**/dry-run/
+contracts/lcov.info
+contracts/coverage/
+# keep the mainnet deploy record (addresses + tx hashes, no keys)
+contracts/broadcast/*
+!contracts/broadcast/Deploy.s.sol/
+contracts/broadcast/Deploy.s.sol/*
+!contracts/broadcast/Deploy.s.sol/99901/
+contracts/broadcast/Deploy.s.sol/99901/*
+!contracts/broadcast/Deploy.s.sol/99901/run-latest.json
+
+# ---------- logs, OS, editor ----------
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+
+# ---------- local-only material ----------
+/shots/
+/media/
+/content/
+/BRIEF.md
+/DESIGN.md

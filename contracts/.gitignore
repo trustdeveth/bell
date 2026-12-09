@@ -1,0 +1,6 @@
+.env
+out/
+cache/
+lcov.info
+coverage/
+# broadcast: see the root .gitignore (keeps the 99901 deploy record only)

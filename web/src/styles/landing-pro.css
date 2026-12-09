@@ -1,0 +1,65 @@
+/* BELL landing — PRO finish over SOLAR. Loaded after landing.css. */
+
+/* nav: full-width bar with a hard rule, not a floating pill */
+.ld-nav { padding: 0; }
+.ld-nav-bar { max-width: none; height: 60px; padding: 0 var(--gutter); border: 0; border-bottom: 1px solid transparent; }
+.ld-nav.is-stuck .ld-nav-bar, .ld-nav.is-open .ld-nav-bar { box-shadow: none; border-bottom: 2px solid var(--ink-n); backdrop-filter: blur(10px); }
+.ld-nav-brand { font-weight: 900; letter-spacing: 0.02em; font-size: 20px; }
+.ld-nav-links a { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 10px; }
+.ld-nav-links a:hover { background: none; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.ld-nav-utc { font-weight: 700; }
+
+/* buttons: rectangular, uppercase, flat */
+.ld-btn { height: 52px; padding: 0 24px; font-family: var(--font-sans); font-weight: 800; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
+.ld-btn:hover { transform: none; }
+.ld-btn.is-sm { height: 38px; padding: 0 14px; font-size: 11.5px; }
+.ld-btn.is-sun, .ld-btn.is-sun:hover { background: var(--sun); box-shadow: none; }
+.ld-btn.is-sun:hover { background: #ffc23d; }
+.ld-btn.is-ghost { border: 2px solid var(--ink); background: transparent; }
+.ld-btn.is-ghost:hover { background: var(--ink); color: var(--sky-solid, #fff); }
+.is-dark .ld-btn.is-ghost:hover { color: #070b17; }
+
+/* type */
+.ld-h1 { letter-spacing: -0.05em; }
+.ld-h1 .is-b { background: none; color: #f08c00; -webkit-background-clip: border-box; background-clip: border-box; }
+.is-dark .ld-h1 .is-b { background: none; color: var(--sun); }
+.ld-label { font-weight: 700; letter-spacing: 0.16em; }
+.ld-chip { font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; border-color: var(--hair-2); }
+
+/* surfaces: hard rules instead of soft shadows */
+.ld-card { box-shadow: none; border-color: var(--hair-2); border-top: 2px solid var(--ink); }
+.ld-sec.is-light { --shadow-card: none; }
+.ld-glow { opacity: 0.45; }
+.is-dark .ld-glow { opacity: 0.22; }
+
+/* hero live strip */
+.ld-hstats { margin-top: 36px; max-width: 640px; }
+.ld-hstats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--hair-2); border-top: 2px solid var(--ink); background: color-mix(in srgb, var(--card) 80%, transparent); }
+.ld-hstat { padding: 11px 14px 10px; border-right: 1px solid var(--hair-2); min-width: 0; }
+.ld-hstat:last-child { border-right: 0; }
+.ld-hstat-k { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.ld-hstat-v { display: block; margin-top: 4px; font-size: clamp(18px, 1.5vw, 24px); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
+.ld-hstat-v.is-up { color: var(--up); } .ld-hstat-v.is-down { color: var(--down); } .ld-hstat-v.is-amber { color: #f08c00; }
+.ld-hstats-f { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+.ld-hstats-tk { font-weight: 800; color: var(--ink); padding: 2px 6px; border: 1px solid var(--ink); }
+@media (max-width: 640px) {
+  .ld-hstats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ld-hstat:nth-child(2) { border-right: 0; }
+  .ld-hstat:nth-child(-n + 2) { border-bottom: 1px solid var(--hair-2); }
+}
+
+/* tables + ticker */
+.ld-tbl th, .ld-tbl thead td { font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 10.5px; }
+.ld-tick-i b { font-weight: 800; }
+
+/* footer: institutional sitemap */
+.ld-foot { border-top: 2px solid var(--ink); }
+.ld-foot-in { grid-template-columns: minmax(220px, 1fr) minmax(0, 1.4fr); align-items: start; gap: 28px 48px; }
+.ld-foot-st { grid-column: 1 / -1; order: 3; justify-content: flex-start; padding-top: 14px; border-top: 1px solid var(--hair-2); }
+.ld-foot-map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ld-foot-map div { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.ld-foot-map h4 { margin: 0 0 4px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.ld-foot-map a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ld-foot-legal { order: 4; }
+@media (max-width: 760px) { .ld-foot-in { grid-template-columns: minmax(0, 1fr); } .ld-foot-map { grid-template-columns: 1fr 1fr; } }
+.ld-foot { background: #fffaf4; z-index: 3; }

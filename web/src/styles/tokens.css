@@ -1,0 +1,95 @@
+/* BELL design tokens — "SOLAR" (v2). See d:\work\meme\bell\DESIGN.md.
+   The interface is lit by real sunlight: html[data-sky="day"|"night"] switches the app theme (auto from New York's sun phase,
+   with a manual toggle). Landing sections set their own sky gradient from lib/sky.ts SKY. */
+:root {
+  --sun: #ffb21a;
+  --sun-2: #ffc94f;
+  --sun-ink: #1a1206;
+  --up: #12b76a;
+  --down: #e5484d;
+  --closed: #8b97b8;
+  --open: #12b76a;
+  --tokyo: #ff6b6b;
+  --london: #4f7cff;
+  --newyork: #ffb21a;
+
+  --font-display: var(--f-display), system-ui, sans-serif; /* Geologica */
+  --font-sans: var(--f-sans), system-ui, sans-serif; /* Onest */
+  --font-mono: var(--f-mono), ui-monospace, monospace; /* Red Hat Mono */
+
+  --radius: 4px;
+  --radius-sm: 3px;
+  --gutter: clamp(16px, 4vw, 64px);
+  --maxw: 1680px;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+/* Day theme (default) */
+:root,
+html[data-sky="day"] {
+  --bg: #f4f7fb;
+  --bg-2: #ffffff;
+  --bg-3: #eaeff6;
+  --panel: rgba(255, 255, 255, 0.86);
+  --panel-solid: #ffffff;
+  --line: rgba(13, 20, 36, 0.09);
+  --line-2: rgba(13, 20, 36, 0.16);
+  --text: #0d1424;
+  --text-2: #2c3650;
+  --muted: #5b6680;
+  --shadow: 0 1px 2px rgba(13, 20, 36, 0.05), 0 12px 32px -16px rgba(13, 20, 36, 0.18);
+  --sky-grad: linear-gradient(180deg, #e9f0f7 0%, #fbfcfd 60%);
+  color-scheme: light;
+}
+
+/* Night theme */
+html[data-sky="night"] {
+  --bg: #070b17;
+  --bg-2: #0c1326;
+  --bg-3: #131c36;
+  --panel: rgba(15, 23, 48, 0.9);
+  --panel-solid: #0f1730;
+  --line: rgba(233, 238, 252, 0.09);
+  --line-2: rgba(233, 238, 252, 0.17);
+  --text: #e9eefc;
+  --text-2: #c3cbe3;
+  --muted: #8b97b8;
+  --shadow: none;
+  --sky-grad: linear-gradient(180deg, #070b17 0%, #111a33 100%);
+  color-scheme: dark;
+}
+
+/* legacy aliases kept so v1 component CSS keeps compiling while it is restyled */
+:root {
+  --signal: var(--sun);
+  --signal-ink: var(--sun-ink);
+  --amber: var(--sun);
+  --flap: var(--bg);
+  --flap-2: var(--panel-solid);
+  --flap-3: var(--bg-3);
+  --flap-ink: var(--text);
+  --flap-muted: var(--muted);
+  --flap-line: var(--line);
+  --flap-line-2: var(--line-2);
+  --flap-split: var(--line-2);
+  --alu: var(--bg-2);
+  --alu-ink: var(--text);
+  --alu-muted: var(--muted);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background-color 0.6s var(--ease), color 0.6s var(--ease); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--sun); color: var(--sun-ink); }
+.num, code, kbd { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+.lamp { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

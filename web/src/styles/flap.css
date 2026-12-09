@@ -1,0 +1,15 @@
+/* Clock digits (fl-*) — SOLAR. Precise mono cells, no tiles: changed cells roll softly into place. */
+.fl { display: inline-flex; vertical-align: baseline; font-family: var(--font-mono); font-weight: 500; font-variant-numeric: tabular-nums slashed-zero; line-height: 1; letter-spacing: -0.02em; white-space: pre; overflow: hidden; padding: 0.06em 0; }
+.fl-c { display: inline-block; }
+.fl-c.is-sep { opacity: 0.5; }
+.fl-c.is-roll { animation: fl-roll 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.fl-c.is-roll.is-dn { animation-name: fl-roll-dn; }
+@keyframes fl-roll { from { transform: translateY(0.62em); opacity: 0; filter: blur(1.5px); } 60% { opacity: 1; } to { transform: none; opacity: 1; filter: none; } }
+@keyframes fl-roll-dn { from { transform: translateY(-0.62em); opacity: 0; filter: blur(1.5px); } 60% { opacity: 1; } to { transform: none; opacity: 1; filter: none; } }
+.fl-xs { font-size: 13px; } .fl-sm { font-size: 17px; } .fl-md { font-size: 26px; } .fl-lg { font-size: 44px; font-weight: 400; letter-spacing: -0.04em; } .fl-xl { font-size: clamp(40px, 6.4vw, 104px); font-weight: 300; letter-spacing: -0.05em; }
+.fl-t-ink { color: var(--text); }
+.fl-t-up { color: var(--up-text, var(--up)); }
+.fl-t-down { color: var(--down-text, var(--down)); }
+.fl-t-signal { color: var(--sun-text, var(--sun)); }
+.fl-t-amber { color: var(--warn, var(--sun)); }
+.fl-t-muted { color: var(--muted); }
