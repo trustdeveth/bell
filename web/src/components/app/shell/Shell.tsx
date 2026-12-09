@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import XLink from "@/components/brand/XLink";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as RKE } from "react";
 import Flap from "@/components/board/Flap";
@@ -345,6 +346,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               <NavIcon k="search" />
             </button>
             <Link href="/docs" className="ax-docs">Docs</Link>
+            <XLink className="is-sm" />
             <SkyToggle />
             <WalletButton />
           </div>

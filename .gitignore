@@ -58,3 +58,9 @@ __pycache__/
 /content/
 /BRIEF.md
 /DESIGN.md
+
+# server deploy
+web/.live/
+web/.live-*/
+web/.next-build/
+web/logs/

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import BellMark from "@/components/brand/BellMark";
+import XLink from "@/components/brand/XLink";
 import { BRAND } from "@/lib/brand";
 import { Lamp } from "./Bits";
 import { sessionLamp, useLanding, useNow } from "./data";
@@ -58,6 +59,7 @@ export default function Nav() {
             <span className="ld-nav-sess-k num">NYSE</span>
             <Lamp tone={lamp.tone} blink={lamp.tone === "up"}>{board.data ? lamp.word : board.error ? "—" : "…"}</Lamp>
           </span>
+          <XLink className="ld-nav-x" />
           <a className="ld-btn is-sun is-sm" href={BRAND.links.app}>Open the app</a>
           <button type="button" className="ld-nav-burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
             <span /><span />

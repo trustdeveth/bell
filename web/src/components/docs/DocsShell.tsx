@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import XLink from "@/components/brand/XLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import DocsMotion from "./DocsMotion";
@@ -102,6 +103,7 @@ export default function DocsShell({ nav, index, children }: { nav: NavGroup[]; i
         </button>
         <div className="dd-top-r">
           <Link href="/" className="dd-top-link">Home</Link>
+          <XLink className="is-sm" />
           <SkyToggle />
           <Link href="/app" className="dd-app-btn">
             <span><span className="dd-app-pre">Open the </span>app</span>

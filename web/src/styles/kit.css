@@ -215,3 +215,10 @@ select.k-input { appearance: none; font-family: var(--font-sans); background-ima
 .sk-tg-m button i { width: 8px; height: 8px; border-radius: 50%; }
 .sk-tg-m button.on i { background: var(--accent-2, var(--text)); box-shadow: 0 0 0 3px var(--accent-soft, var(--hover)); }
 @media (max-width: 1400px) { .sk-tg-l { display: none; } .sk-tg-b { padding: 0; width: 38px; justify-content: center; } }
+
+/* X icon link in the headers (components/brand/XLink.tsx) */
+.bx-x { display: inline-grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 999px; color: inherit; opacity: 0.82; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent); transition: opacity 0.2s ease, background 0.2s ease, box-shadow 0.2s ease; }
+.bx-x:hover { opacity: 1; background: color-mix(in srgb, currentColor 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 40%, transparent); }
+.bx-x:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.bx-x.is-sm { width: 30px; height: 30px; }
+.bx-x.is-sm svg { width: 13px; height: 13px; }
